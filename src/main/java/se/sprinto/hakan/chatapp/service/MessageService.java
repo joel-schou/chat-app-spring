@@ -2,6 +2,7 @@ package se.sprinto.hakan.chatapp.service;
 
 import org.springframework.stereotype.Service;
 import se.sprinto.hakan.chatapp.model.Message;
+import se.sprinto.hakan.chatapp.model.User;
 import se.sprinto.hakan.chatapp.repository.MessageRepository;
 
 import java.util.List;

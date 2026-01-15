@@ -1,12 +1,25 @@
 package se.sprinto.hakan.chatapp.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "messages")
 public class Message {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @Column(name = "content", nullable = false)
     private String text;
+
+    @Column(nullable = false)
     private LocalDateTime timestamp;
 
     public Message(User user, String text, LocalDateTime timestamp) {
